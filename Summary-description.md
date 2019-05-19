@@ -16,11 +16,11 @@ Global Grid Systems of the Open Geospatial Consortium).  When a country
 elects a standard grid and elects a standard way to identify each cell
 of the grid with a standard human-readable short symbol, this symbol can
 be considered the official geocode of the country, and can be adopted
-also as postal codes. In that case, “official postal codes”  and
+also as postal code. In that case, “official postal code”  and
 “official geocode” are synonyms.
 
-Every country is sovereign in choosing a hierarchical grid for its
-Spatial Data Infrastructure, as well as in the choice of its geocodes.
+**Every country is sovereign in choosing a [hierarchical grid](https://en.wikipedia.org/wiki/Discrete_global_grid) for its
+[National spatial data infrastructure](https://en.wikipedia.org/wiki/National_spatial_data_infrastructure)**, as well as in the choice of its geocodes.
 It is a problem of property rights, and the
 [<tt>OSM.codes</tt>](http://osm.codes) initiative
 emerged to help each country and its community to own their geocode,
