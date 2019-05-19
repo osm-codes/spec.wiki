@@ -1,5 +1,5 @@
-The database of postal codes of a country (postcodes, zipcodes, etc.) is
-a resource for all citizens and is supposed to be available for the
+The database of postal codes of a country is
+a resource for all citizens and should be available for the
 whole country, but [only ~8% of all countries](https://index.okfn.org/dataset/postcodes)
 offer their postal code database under Open License. It would be good too,
 that modern postal codes have corresponding spatial locations in terms
@@ -28,13 +28,6 @@ offering services and databases for free and “forever” (decades) for its
 citizens and any other user. Mainly poor countries and countries with
 territories of minor area.
 
-The implementation of the infrastructure of generic geocode resolution
-is not trivial, and could not be implemented into OSM.ORG domain — this
-was discussed extensively with OSM staff and community and the
-conclusion was that such a service should be done through a new domain.
-<tt>OSM.codes</tt> seems a good name as the idea was born inside OSM community
-and respects the same values.
-
 OSM user community and OSM’s applications (APPs) need a complete and
 reliable API to resolve geocodes. In view of providing long-term
 services, the <tt>OSM.codes</tt> initiative also established an [extension to the
@@ -46,7 +39,7 @@ as a foundation for its API.
 
 The <tt>OSM.codes</tt> portal is focused on long-term [redirection
 services](https://en.wikipedia.org/wiki/HTTP_303),
-like [PURL](https://en.wikipedia.org/wiki/Persistent_uniform_resource_locator) 
+like [PURL](https://en.wikipedia.org/wiki/Persistent_uniform_resource_locator)
 or [DOI.org](https://www.doi.org/) standard, where a short domain name is used to redirect the official
 identification to its correct web page. The automatic redirections are
 triggered by the URL syntax:  
@@ -78,26 +71,15 @@ requested geocode.
 
 ## Innovations
 
-During the discussion and adaptation process of <tt>OSM.codes</tt> we developed
-some innovative elements:
+During the discussion and adaptation process of <tt>OSM.codes</tt> we developed some innovative elements:
 
-  - A solution for the use of the [S2
-    Geometry](http://s2geometry.io) cell-keys
-    as geocodes, expressing bit strings in base32, as described in [this
-    preprint
-    article](http://osm.codes/_foundations/art3.pdf).
-    We created the concept of “Generalized Geohashes”.
-  - After discussions in the OSM community, as in [this
-    case](https://github.com/openstreetmap/openstreetmap-website/issues/1807),
-     we realize the need to deal with long-term property rights and
-    contractual guarantees.  We have come to a contractual arrangement
-    that solves the problem. It consists primarily in the use of the
-    legal figure of the condominium: the owner of OSM-codes is a
-    collective focused only on maintaining the equity.
+* A solution for the use of the [S2 Geometry](http://s2geometry.io) cell-keys as geocodes, expressing bit strings in base32, as described in [this preprint article](http://osm.codes/_foundations/art3.pdf). We created the concept of “Generalized Geohashes”.
+
+* After discussions within the OSM community, as in [this case](https://github.com/openstreetmap/openstreetmap-website/issues/1807), we realized the need to deal with **long-term property rights** and **contractual guarantees**.  We have come to a contractual arrangement that solves the problem. It consists primarily in the use of the **legal figure of the "condominium"**: the owner of OSM-codes is a *collective ownership*  focused only on maintaining the assets.
 
 ## First official use
 
-The <tt>OSM.codes</tt> project was chosen in Brazil by the government project
-called "RORAIS" rural routes. The project aims to define addresses for
-the rural areas of the state of São Paulo, in such a way that police and
-firefighters define their paths without problems.
+The <tt>OSM.codes</tt> project was chosen in Brazil by the government project called "RORAIS" rural routes. The project aims to define addresses for the rural areas of the state of São Paulo, in such a way that police and firefighters define their paths without problems.
+
+
+
