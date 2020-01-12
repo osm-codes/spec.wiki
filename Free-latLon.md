@@ -1,4 +1,4 @@
-
+Inverse of PostGIS's  [ST_AsLatLonText()](https://postgis.net/docs/ST_AsLatLonText.html) function. To express generic Geo URI's, solving by *latlon_str2float* function.
 
 ```sql
 CREATE FUNCTION strdeg_to_floatdec(p_free_deg text) RETURNS float AS $f$
