@@ -29,10 +29,10 @@ CREATE or replace FUNCTION latlon_str2float(p_free_degs text) RETURNS float[] AS
          ]
       WHEN x[5] IS NOT NULL THEN  array[strdeg_to_floatdec(x[5]), strdeg_to_floatdec(x[6])]
       WHEN x[7] IS NOT NULL THEN  array[strdeg_to_floatdec(x[7]), strdeg_to_floatdec(x[8])]
-      ELSE array[NULL,NULL] -- compatible with above that can result in [x,null] or [null,x] on error.
+      ELSE array[NULL::float,NULL::float] -- compatible with above that can result in [x,null] or [null,x] on error.
       END
-  FROM regexp_match(p_free_degs, '(?:^([^A-Z]+)([NS])[,;]?([^A-Z]+)([EWLO])$)|(?:^([^,;]+),([^,;]+)$)|(?:^([^;]+);([^;]+)$)', 'i') t0(x)
-$f$ LANGUAGE SQL IMMUTABLE; -- Examples: E'24° 44\' 10.99 S 55° N "' or '-12,55.1' or '1,1;2,2' or E'24°44\'1.9S,55°N"'
+  FROM regexp_match(p_free_degs, '^\s*(?:(?:([^A-Z]+)([NS])[,;\s]*([^A-Z]+)([EWLO]))|(?:([^,;]+),([^,;]+))|(?:([^;]+);([^;]+)))\s*$', 'i') t0(x)
+$f$ LANGUAGE SQL IMMUTABLE; -- Examples: E'24° 44\' 10.99 S 55°W"' or '-12,55.1' or '1,1;2,2' or E'24°44\'1.9S,55°N"'
 ```
 
 See also [C lang implementatin](https://github.com/dbaston/parse_dms/issues/1) and PostGIS queue.
