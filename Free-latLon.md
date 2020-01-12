@@ -42,3 +42,23 @@ $f$ LANGUAGE SQL IMMUTABLE; -- Examples: E'24° 44\' 10,99 S 55°O' or '-12,55.1
 ```
 
 See also [C lang implementatin](https://github.com/dbaston/parse_dms/issues/1) and PostGIS queue.
+
+----
+
+Expanding to include format deg/min/sec, "40 deg 44 min 54.36 sec N". See [schema.org/GeoCoordinates example-2](https://schema.org/GeoCoordinates#eg-5).
+
+```sql
+CREATE or replace FUNCTION strdeg_to_floatdec(p_free_deg text) RETURNS float AS $f$
+  SELECT deg + (min / 60.0) + (sec / 3600)
+  FROM (
+        SELECT COALESCE(replace(x[1],',','.')::float,0.0) deg, 
+               COALESCE(replace(x[2],',','.')::float,0.0) min,
+               COALESCE(replace(x[3],',','.')::float,0.0) sec
+	FROM regexp_match(
+           p_free_deg, 
+           '^\s*(\-?\d+(?:[\.,]\d*)?)\s*(?:[°o]?|deg|graus?)(?:\s*(\d+)\s*(?:\u0027|mins?))?(?:\s*(\d+(?:[\.,]\d*)?)\s*(?:"|\u0027\u0027|sec|segs?|s|))?\s*$'
+         ) t0(x)
+  ) t1
+$f$ LANGUAGE SQL IMMUTABLE; -- Examples: E'24° 44\' 10.99"' or '-12.3' or '1,2' or E'4° 1\' 55'
+-- or '40 deg 44 min 54.36 sec N; 73 deg 59 min 8.5 sec W' or '40 grau 44 min 54s N; 73 grau 8.5 sef L'
+```
